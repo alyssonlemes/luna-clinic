@@ -2,8 +2,13 @@
 
 import { useState } from "react";
 import { MapPin, Phone, Mail, Clock, Send } from "lucide-react";
+import RichText from "@/components/ui/RichText";
+import type { SiteContent } from "@/content/site-content";
+import { mapsEmbed, mapsLink, openingHours } from "@/lib/site";
 
-export default function Contact() {
+type Props = { content: SiteContent["contact"]; geral: SiteContent["geral"] };
+
+export default function Contact({ content, geral }: Props) {
   const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
   const [sent, setSent] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -48,25 +53,25 @@ export default function Contact() {
     {
       icon: <MapPin size={20} />,
       label: "Endereço",
-      value: "R. Antônio Tôrres Penedo, 460 - São Joaquim\nFranca - SP, 14406-352, Brasil",
+      value: `${geral.street}\n${geral.city} - ${geral.state}, ${geral.zip}, Brasil`,
       color: "bg-[#E8EEF5] text-[#315888]",
     },
     {
       icon: <Phone size={20} />,
       label: "Telefone / WhatsApp",
-      value: "+55 16 99440-3306",
+      value: geral.whatsapp,
       color: "bg-[#E3EBF4] text-[#8BA5C4]",
     },
     {
       icon: <Mail size={20} />,
       label: "E-mail",
-      value: "desenvolvimento.luna@gmail.com",
+      value: geral.email,
       color: "bg-[#EDF2F8] text-[#315888]",
     },
     {
       icon: <Clock size={20} />,
       label: "Horários",
-      value: "Seg–Sex: 8h às 18h",
+      value: openingHours(geral).join("\n"),
       color: "bg-[#EAF0F7] text-[#0A2B53]",
     },
   ];
@@ -76,16 +81,12 @@ export default function Contact() {
       <div className="max-w-6xl mx-auto px-6">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-14 reveal">
-          <span className="text-[#315888] text-sm font-semibold tracking-widest uppercase mb-3 block">
-            Fale com a gente
-          </span>
+          <span className="text-[#315888] text-sm font-semibold tracking-widest uppercase mb-3 block">{content.eyebrow}</span>
           <h2 className="font-display text-3xl md:text-4xl text-luna-charcoal mb-4">
-            Estamos aqui para{" "}
-            <em className="italic text-[#315888]">te ouvir</em>
-          </h2>
+              <RichText text={content.title} />
+            </h2>
           <p className="text-luna-gray leading-relaxed">
-            Tem dúvidas? Quer saber se seu filho precisa de acompanhamento? Entre
-            em contato — adoramos conversar com as famílias.
+            {content.subtitle}
           </p>
         </div>
 
@@ -115,14 +116,14 @@ export default function Contact() {
             <div className="bg-[#E8EEF5] rounded-2xl h-48 border border-[#315888]/20 overflow-hidden relative">
               <iframe
                 title="Localizacao da Luna Clinic no Google Maps"
-                src="https://www.google.com/maps?q=R.%20Ant%C3%B4nio%20T%C3%B4rres%20Penedo%2C%20460%20-%20S%C3%A3o%20Joaquim%2C%20Franca%20-%20SP%2C%2014406-352&output=embed"
+                src={mapsEmbed(geral)}
                 className="w-full h-full"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
               />
               <a
-                href="https://www.google.com/maps/search/?api=1&query=R.%20Ant%C3%B4nio%20T%C3%B4rres%20Penedo%2C%20460%20-%20S%C3%A3o%20Joaquim%2C%20Franca%20-%20SP%2C%2014406-352"
+                href={mapsLink(geral)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="absolute bottom-3 right-3 bg-white/90 text-[#315888] text-xs font-medium px-3 py-1.5 rounded-lg shadow-sm hover:bg-white transition-colors"
@@ -136,10 +137,10 @@ export default function Contact() {
           <div className="lg:col-span-3 reveal">
             <div className="bg-white rounded-3xl p-8 shadow-sm">
               <h3 className="font-display text-xl font-semibold text-luna-charcoal mb-2">
-                Envie uma mensagem
+                {content.formTitle}
               </h3>
               <p className="text-luna-gray text-sm mb-7">
-                Preencha o formulário para recebermos por e-mail.
+                {content.formText}
               </p>
 
               {sent && (

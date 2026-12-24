@@ -6,117 +6,97 @@ import Differentials from "@/components/sections/Differentials";
 import Founders from "@/components/sections/Founders";
 import HowItWorks from "@/components/sections/HowItWorks";
 import Testimonials from "@/components/sections/Testimonials";
-import FAQ from "../components/sections/FAQ";
+import LatestPosts from "@/components/sections/LatestPosts";
+import FAQ from "@/components/sections/FAQ";
 import CTA from "@/components/sections/CTA";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/ui/Footer";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import { getPosts, getSiteContent } from "@/lib/cms";
+import { absoluteUrl, jsonLd, phoneDigits, siteUrl } from "@/lib/site";
 
-export default function Home() {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.lunaclinic.com.br";
+export const revalidate = 300;
+
+export default async function Home() {
+  const [content, posts] = await Promise.all([getSiteContent(), getPosts()]);
+  const { geral } = content;
+  const showBlog = posts.length > 0;
+
+  const openingHours = [
+    {
+      days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: geral.weekdayOpen,
+      closes: geral.weekdayClose,
+    },
+    { days: ["Saturday"], opens: geral.saturdayOpen, closes: geral.saturdayClose },
+  ].filter((period) => period.opens && period.closes);
 
   const localBusinessJsonLd = {
     "@context": "https://schema.org",
     "@type": "MedicalClinic",
     "@id": `${siteUrl}/#organization`,
     name: "LUNA - Centro de Desenvolvimento Infantil",
-    image: `${siteUrl}/images/capa-luna.jpeg`,
+    image: absoluteUrl(content.hero.image),
     url: siteUrl,
-    telephone: "+55 16 99440-3306",
-    email: "desenvolvimento.luna@gmail.com",
+    telephone: `+${phoneDigits(geral.whatsapp)}`,
+    email: geral.email,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "R. Antonio Torres Penedo, 460 - Sao Joaquim",
-      addressLocality: "Franca",
-      addressRegion: "SP",
-      postalCode: "14406-352",
+      streetAddress: geral.street,
+      addressLocality: geral.city,
+      addressRegion: geral.state,
+      postalCode: geral.zip,
       addressCountry: "BR",
     },
     areaServed: {
       "@type": "City",
-      name: "Franca",
+      name: geral.city,
     },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-        ],
-        opens: "08:00",
-        closes: "18:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: "Saturday",
-        opens: "08:00",
-        closes: "12:00",
-      },
-    ],
-    sameAs: [
-      "https://wa.me/5516994403306",
-    ],
+    openingHoursSpecification: openingHours.map((period) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: period.days,
+      opens: period.opens,
+      closes: period.closes,
+    })),
+    sameAs: [geral.instagramUrl],
   };
 
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Como sei se meu filho precisa de fisioterapia pediatrica?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Sinais como atraso para sentar, engatinhar ou andar, assimetrias posturais, torcicolo, prematuridade e dificuldades motoras podem indicar a necessidade de avaliacao. Na LUNA, realizamos avaliacao individual para orientar a familia.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "A clinica atende em Franca-SP?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Sim. A LUNA esta localizada em Franca-SP, no bairro Sao Joaquim, e atende familias da cidade e regiao.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Como agendar uma avaliacao na LUNA?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Voce pode agendar pelo WhatsApp ou pelo formulario da pagina de contato. Nossa equipe retorna com rapidez para orientar os proximos passos.",
-        },
-      },
-    ],
+    mainEntity: content.faq.items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
   };
 
   return (
     <main className="overflow-x-hidden">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(localBusinessJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(faqJsonLd) }}
       />
-      <Navbar />
-      <Hero />
+      <Navbar geral={geral} showBlog={showBlog} />
+      <Hero content={content.hero} geral={geral} />
       <ScrollReveal />
-      <About />
-      <Specialties />
-      <Differentials />
-      <Founders />
-      <HowItWorks />
-      <Testimonials />
-      <FAQ />
-      <CTA />
-      <Contact />
-      <Footer />
-      <WhatsAppButton />
+      <About content={content.about} />
+      <Specialties content={content.specialties} />
+      <Differentials content={content.differentials} geral={geral} />
+      <Founders content={content.founders} />
+      <HowItWorks content={content.howItWorks} geral={geral} />
+      <Testimonials content={content.testimonials} />
+      {showBlog && <LatestPosts posts={posts.slice(0, 3)} />}
+      <FAQ content={content.faq} />
+      <CTA content={content.cta} geral={geral} />
+      <Contact content={content.contact} geral={geral} />
+      <Footer geral={geral} showBlog={showBlog} />
+      <WhatsAppButton geral={geral} />
     </main>
   );
 }

@@ -1,4 +1,7 @@
-export default function About() {
+import RichText from "@/components/ui/RichText";
+import type { SiteContent } from "@/content/site-content";
+
+export default function About({ content }: { content: SiteContent["about"] }) {
   return (
     <section id="sobre" className="py-24 bg-[#FAFCFF]">
       <div className="max-w-6xl mx-auto px-6">
@@ -9,7 +12,7 @@ export default function About() {
               <div className="w-full max-w-[420px] h-[420px] rounded-[2rem] relative overflow-hidden shadow-lg">
                 <div
                   className="absolute inset-0 bg-cover bg-center"
-                  style={{ backgroundImage: "url('/images/historia.JPG')" }}
+                  style={{ backgroundImage: `url("${content.image}")` }}
                   aria-hidden="true"
                 />
               </div>
@@ -19,10 +22,10 @@ export default function About() {
                 <div className="bg-white shadow-xl rounded-[999px] px-8 py-5">
                   <div className="text-center">
                     <p className="font-display text-2xl font-bold text-[#315888]">
-                      4
+                      {content.statNumber}
                     </p>
                     <p className="text-luna-gray text-xs mt-0.5">
-                      Fisioterapeutas pediátricas
+                      {content.statLabel}
                     </p>
                   </div>
                 </div>
@@ -32,46 +35,25 @@ export default function About() {
 
           {/* Right — text */}
           <div className="reveal">
-            <span className="text-[#315888] text-sm font-semibold tracking-widest uppercase mb-3 block">
-              Nossa história
-            </span>
+            <span className="text-[#315888] text-sm font-semibold tracking-widest uppercase mb-3 block">{content.eyebrow}</span>
             <h2 className="font-display text-3xl md:text-4xl text-luna-charcoal mb-6 leading-tight">
-              Nascemos da{" "}
-              <em className="italic text-[#315888]">paixão</em> pelo
-              desenvolvimento infantil
+              <RichText text={content.title} />
             </h2>
 
-            <p className="text-luna-gray leading-relaxed mb-5">
-              A LUNA nasceu do encontro de duas fisioterapeutas que, além de
-              colegas de profissão, compartilhavam o mesmo sonho: criar um espaço
-              onde crianças pudessem se desenvolver sendo completamente respeitadas
-              em seu tempo e em sua singularidade.
-            </p>
+            <div className="space-y-5 mb-8">
+              {content.text.split(/\n{2,}/).map((paragraph, i) => (
+                <p key={i} className="text-luna-gray leading-relaxed whitespace-pre-line">
+                  <RichText text={paragraph} />
+                </p>
+              ))}
+            </div>
 
-            <p className="text-luna-gray leading-relaxed mb-5">
-              Fundada em 2026 por{" "}
-              <strong className="text-luna-charcoal">Mariana Lemes</strong> e{" "}
-              <strong className="text-luna-charcoal">Evelyn Guilherme</strong>, o espaço surgiu da experiência prática e do olhar sensível de ambas
-              para as reais <strong className="text-luna-charcoal">necessidades das famílias</strong>, especialmente nos primeiros
-              anos de vida das crianças.
-            </p>
-
-            <p className="text-luna-gray leading-relaxed mb-8">
-              Nosso propósito vai além do tratamento: queremos que cada família que
-              passe pela <strong className="text-luna-charcoal">LUNA</strong> saia com mais confiança, mais informação e com a
-              certeza de que seu filho está sendo cuidado com técnica, carinho e
-              respeito absoluto.
-            </p>
 
             {/* Values */}
             <div className="grid grid-cols-3 gap-4">
-              {[
-                { icon: "💡", title: "Técnica", desc: "Conhecimento atualizado" },
-                { icon: "🤗", title: "Acolhimento", desc: "Presença e cuidado" },
-                { icon: "🌱", title: "Respeito", desc: "Ao tempo de cada um" },
-              ].map((v) => (
+              {content.values.map((v, i) => (
                 <div
-                  key={v.title}
+                  key={i}
                   className="bg-[#F5F8FC] rounded-2xl p-4 text-center hover:shadow-md transition-shadow duration-200"
                 >
                   <div className="text-2xl mb-2">{v.icon}</div>

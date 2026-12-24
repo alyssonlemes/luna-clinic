@@ -1,0 +1,39 @@
+/* Corpo dos artigos. Usado no site e no editor do painel, para que o texto
+   apareça igual nos dois lugares. */
+.post-body {
+  color: #274a70;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.post-body > * + * { margin-top: 1.25rem; }
+.post-body h2 {
+  color: #0a2b53;
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: 2.5rem;
+}
+.post-body h3 {
+  color: #0a2b53;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: 2rem;
+}
+.post-body > :first-child { margin-top: 0; }
+.post-body strong { color: #0a2b53; font-weight: 600; }
+.post-body a { color: #315888; text-decoration: underline; text-underline-offset: 3px; }
+.post-body a:hover { color: #0a2b53; }
+.post-body ul { list-style: disc; padding-left: 1.5rem; }
+.post-body ol { list-style: decimal; padding-left: 1.5rem; }
+.post-body li + li { margin-top: 0.5rem; }
+.post-body li::marker { color: #8ba5c4; }
+.post-body blockquote {
+  background: #e8eef5;
+  border-radius: 1rem;
+  color: #0a2b53;
+  padding: 1.25rem 1.5rem;
+}
+.post-body img { border-radius: 1.25rem; height: auto; margin-inline: auto; max-width: 100%; display: block; }
+.post-body hr { border: 0; border-top: 1px solid #c9d6e5; margin-block: 2.5rem; }

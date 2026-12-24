@@ -4,7 +4,7 @@ Landing page completa para a **LUNA**, clínica de fisioterapia pediátrica fund
 
 ## 🛠 Stack
 
-- **Next.js 13.5.6** (App Router)
+- **Next.js 13.5.11** (App Router)
 - **TypeScript 5**
 - **Tailwind CSS 3.3**
 - **Lucide React** (ícones)
@@ -30,6 +30,11 @@ npm install
 npm run dev
 ```
 Acesse **http://localhost:3000** no navegador.
+
+### Blog e painel
+Os textos, as imagens e os artigos vêm do painel, que fica na pasta [`painel/`](painel/README.md)
+e roda na VPS. Sem `PAINEL_URL`, o site usa os textos de `src/content/site-content.ts` e o blog
+fica oculto.
 
 ### Configurar e-mail (Resend)
 1. Copie `.env.example` para `.env.local`
@@ -58,7 +63,7 @@ que é o binário que o Windows Defender bloqueia com a mensagem:
 |---|---|
 | `.babelrc` | `{ "presets": ["next/babel"] }` — força Babel, ignora SWC |
 | `next.config.js` | `swcMinify: false` — desativa minificação via SWC |
-| `package.json` | Next.js **13.5.6** — versão com melhor compatibilidade Windows |
+| `package.json` | Next.js **13.5.11** — versão com melhor compatibilidade Windows |
 
 ### Se ainda aparecer o aviso:
 1. Abra **Windows Security** → *Proteção contra vírus e ameaças* → *Exclusões*

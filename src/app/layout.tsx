@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.lunaclinic.com.br";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
