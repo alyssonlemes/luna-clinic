@@ -41,7 +41,7 @@ export default async function PostsPage() {
                   )}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="line-clamp-2 font-semibold">{post.title}</span>
+                  <span className="line-clamp-2 wrap-anywhere font-semibold">{post.title}</span>
                   <span className="mt-0.5 block text-sm text-slate">
                     {post.published && post.published_at
                       ? `Publicado em ${formatDate(post.published_at)}`

@@ -4,12 +4,12 @@ import { whatsappLink } from "@/lib/site";
 
 export default function WhatsAppButton({ geral }: { geral: SiteContent["geral"] }) {
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-center gap-3">
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-center gap-3">
       <a
         href={whatsappLink(geral, "Olá! Gostaria de agendar uma avaliação na LUNA.")}
         target="_blank"
         rel="noopener noreferrer"
-        className="w-14 h-14 bg-[#315888] rounded-full flex items-center justify-center shadow-xl whatsapp-pulse hover:bg-[#0A2B53] hover:scale-110 transition-transform duration-200"
+        className="w-12 h-12 sm:w-14 sm:h-14 bg-[#315888] rounded-full flex items-center justify-center shadow-xl whatsapp-pulse hover:bg-[#0A2B53] hover:scale-110 transition-transform duration-200"
         aria-label="Fale conosco no WhatsApp"
       >
         <svg
@@ -26,7 +26,7 @@ export default function WhatsAppButton({ geral }: { geral: SiteContent["geral"] 
         href={geral.instagramUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="w-14 h-14 rounded-full flex items-center justify-center shadow-xl bg-[#315888] whatsapp-pulse hover:bg-[#0A2B53] hover:scale-110 transition-transform duration-200"
+        className="w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center shadow-xl bg-[#315888] whatsapp-pulse hover:bg-[#0A2B53] hover:scale-110 transition-transform duration-200"
         aria-label="Acompanhe no Instagram"
       >
         <Instagram size={22} className="text-white" />

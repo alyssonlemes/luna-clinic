@@ -19,14 +19,14 @@ export default function FAQ({ content }: { content: SiteContent["faq"] }) {
           {content.items.map((faq, index) => (
             <details
               key={index}
-              className="reveal group bg-white rounded-2xl border border-[#315888]/15 p-5"
+              className="reveal group bg-white rounded-2xl border border-[#315888]/15"
               style={{ transitionDelay: `${index * 80}ms` }}
             >
-              <summary className="cursor-pointer list-none font-semibold text-luna-charcoal flex items-center justify-between gap-3">
+              <summary className="cursor-pointer list-none p-5 font-semibold text-luna-charcoal flex items-center justify-between gap-3">
                 <span>{faq.question}</span>
                 <span className="text-[#315888] group-open:rotate-45 transition-transform">+</span>
               </summary>
-              <p className="text-luna-gray text-sm leading-relaxed mt-3 whitespace-pre-line">{faq.answer}</p>
+              <p className="text-luna-gray text-sm leading-relaxed px-5 pb-5 -mt-2 whitespace-pre-line">{faq.answer}</p>
             </details>
           ))}
         </div>

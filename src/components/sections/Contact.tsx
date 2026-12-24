@@ -101,7 +101,7 @@ export default function Contact({ content, geral }: Props) {
                 <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${info.color}`}>
                   {info.icon}
                 </div>
-                <div>
+                <div className="min-w-0 [overflow-wrap:anywhere]">
                   <p className="font-semibold text-luna-charcoal text-sm mb-0.5">
                     {info.label}
                   </p>
@@ -126,7 +126,7 @@ export default function Contact({ content, geral }: Props) {
                 href={mapsLink(geral)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="absolute bottom-3 right-3 bg-white/90 text-[#315888] text-xs font-medium px-3 py-1.5 rounded-lg shadow-sm hover:bg-white transition-colors"
+                className="absolute bottom-3 right-3 bg-white/90 text-[#315888] text-xs font-medium px-3 py-3 rounded-lg shadow-sm hover:bg-white transition-colors"
               >
                 Abrir no Google Maps
               </a>
@@ -135,7 +135,7 @@ export default function Contact({ content, geral }: Props) {
 
           {/* Form — right */}
           <div className="lg:col-span-3 reveal">
-            <div className="bg-white rounded-3xl p-8 shadow-sm">
+            <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm">
               <h3 className="font-display text-xl font-semibold text-luna-charcoal mb-2">
                 {content.formTitle}
               </h3>
@@ -168,7 +168,7 @@ export default function Contact({ content, geral }: Props) {
                       value={form.name}
                       onChange={handleChange}
                       placeholder="Maria da Silva"
-                      className="w-full bg-[#FAFCFF] border border-[#315888]/20 rounded-xl px-4 py-3 text-luna-charcoal text-sm focus:outline-none focus:border-[#315888] focus:ring-2 focus:ring-[#315888]/20 transition-all placeholder:text-luna-gray-light"
+                      className="w-full bg-[#FAFCFF] border border-[#315888]/20 rounded-xl px-4 py-3 text-luna-charcoal text-base lg:text-sm focus:outline-none focus:border-[#315888] focus:ring-2 focus:ring-[#315888]/20 transition-all placeholder:text-luna-gray-light"
                     />
                   </div>
                   <div>
@@ -182,7 +182,7 @@ export default function Contact({ content, geral }: Props) {
                       value={form.email}
                       onChange={handleChange}
                       placeholder="maria@email.com"
-                      className="w-full bg-[#FAFCFF] border border-[#315888]/20 rounded-xl px-4 py-3 text-luna-charcoal text-sm focus:outline-none focus:border-[#315888] focus:ring-2 focus:ring-[#315888]/20 transition-all placeholder:text-luna-gray-light"
+                      className="w-full bg-[#FAFCFF] border border-[#315888]/20 rounded-xl px-4 py-3 text-luna-charcoal text-base lg:text-sm focus:outline-none focus:border-[#315888] focus:ring-2 focus:ring-[#315888]/20 transition-all placeholder:text-luna-gray-light"
                     />
                   </div>
                 </div>
@@ -197,7 +197,7 @@ export default function Contact({ content, geral }: Props) {
                     value={form.phone}
                     onChange={handleChange}
                     placeholder="(16) 99440-3306"
-                    className="w-full bg-[#FAFCFF] border border-[#315888]/20 rounded-xl px-4 py-3 text-luna-charcoal text-sm focus:outline-none focus:border-[#315888] focus:ring-2 focus:ring-[#315888]/20 transition-all placeholder:text-luna-gray-light"
+                    className="w-full bg-[#FAFCFF] border border-[#315888]/20 rounded-xl px-4 py-3 text-luna-charcoal text-base lg:text-sm focus:outline-none focus:border-[#315888] focus:ring-2 focus:ring-[#315888]/20 transition-all placeholder:text-luna-gray-light"
                   />
                 </div>
 
@@ -212,7 +212,7 @@ export default function Contact({ content, geral }: Props) {
                     onChange={handleChange}
                     rows={4}
                     placeholder="Conte um pouco sobre o seu filho e o que está buscando..."
-                    className="w-full bg-[#FAFCFF] border border-[#315888]/20 rounded-xl px-4 py-3 text-luna-charcoal text-sm focus:outline-none focus:border-[#315888] focus:ring-2 focus:ring-[#315888]/20 transition-all placeholder:text-luna-gray-light resize-none"
+                    className="w-full bg-[#FAFCFF] border border-[#315888]/20 rounded-xl px-4 py-3 text-luna-charcoal text-base lg:text-sm focus:outline-none focus:border-[#315888] focus:ring-2 focus:ring-[#315888]/20 transition-all placeholder:text-luna-gray-light resize-none"
                   />
                 </div>
 

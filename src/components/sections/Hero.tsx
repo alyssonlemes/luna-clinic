@@ -82,9 +82,9 @@ export default function Hero({ content, geral }: Props) {
 
         {/* Right — illustration card */}
         <div className="relative flex justify-center animate-fade-in animate-delay-300">
-          <div className="relative">
+          <div className="relative w-full max-w-[320px] md:max-w-[380px]">
             {/* Main card */}
-            <div className="w-[320px] md:w-[380px] h-[420px] md:h-[480px] bg-gradient-to-br from-[#E8EEF5] to-[#EDF2F8] rounded-[2.5rem] flex items-center justify-center shadow-xl overflow-hidden">
+            <div className="w-full h-[420px] md:h-[480px] bg-gradient-to-br from-[#E8EEF5] to-[#EDF2F8] rounded-[2.5rem] flex items-center justify-center shadow-xl overflow-hidden">
               <div
                 className="absolute inset-0 bg-center bg-cover"
                 style={{ backgroundImage: `url("${content.image}")` }}
@@ -97,7 +97,7 @@ export default function Hero({ content, geral }: Props) {
             </div>
 
             {/* Floating info cards */}
-            <div className="absolute -left-10 -top-8 bg-white rounded-2xl shadow-lg px-4 py-3 flex items-center gap-3 animate-float-slow z-20">
+            <div className="absolute -left-3 sm:-left-10 -top-8 bg-white rounded-2xl shadow-lg px-4 py-3 flex items-center gap-3 animate-float-slow z-20">
               <div className="w-9 h-9 bg-[#E3EBF4] rounded-xl flex items-center justify-center text-lg">
                 {content.card1Icon}
               </div>
@@ -105,11 +105,11 @@ export default function Hero({ content, geral }: Props) {
                 <p className="text-luna-charcoal font-semibold text-xs">
                   {content.card1Title}
                 </p>
-                <p className="text-luna-gray text-[10px]">{content.card1Text}</p>
+                <p className="text-luna-gray text-[11px]">{content.card1Text}</p>
               </div>
             </div>
 
-            <div className="absolute -right-8 -bottom-8 bg-white rounded-2xl shadow-lg px-4 py-3 flex items-center gap-3 animate-float z-20">
+            <div className="absolute -right-3 sm:-right-8 -bottom-8 bg-white rounded-2xl shadow-lg px-4 py-3 flex items-center gap-3 animate-float z-20">
               <div className="w-9 h-9 bg-[#E8EEF5] rounded-xl flex items-center justify-center text-lg">
                 {content.card2Icon}
               </div>
@@ -117,7 +117,7 @@ export default function Hero({ content, geral }: Props) {
                 <p className="text-luna-charcoal font-semibold text-xs">
                   {content.card2Title}
                 </p>
-                <p className="text-luna-gray text-[10px]">{content.card2Text}</p>
+                <p className="text-luna-gray text-[11px]">{content.card2Text}</p>
               </div>
             </div>
           </div>

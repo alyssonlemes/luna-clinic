@@ -25,7 +25,7 @@ export default function PostCard({ post }: { post: PostSummary }) {
             {post.category}
           </span>
         )}
-        <h3 className="font-display font-semibold text-luna-charcoal text-lg leading-snug mb-2 group-hover:text-[#315888] transition-colors">
+        <h3 className="font-display font-semibold text-luna-charcoal text-lg leading-snug mb-2 break-words group-hover:text-[#315888] transition-colors">
           {post.title}
         </h3>
         <p className="text-luna-gray text-sm leading-relaxed mb-5 line-clamp-3">{post.excerpt}</p>

@@ -81,9 +81,10 @@ export default function Navbar({ geral, showBlog }: Props) {
 
         {/* Mobile menu toggle */}
         <button
-          className="lg:hidden p-2 text-luna-charcoal"
+          className="lg:hidden -mr-2.5 flex h-11 w-11 items-center justify-center text-luna-charcoal"
           onClick={() => setOpen(!open)}
           aria-label="Menu"
+          aria-expanded={open}
         >
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -91,12 +92,12 @@ export default function Navbar({ geral, showBlog }: Props) {
 
       {/* Mobile menu */}
       {open && (
-        <div className="lg:hidden bg-white border-t border-luna-lilac-soft px-6 py-4 flex flex-col gap-4 shadow-lg">
+        <div className="lg:hidden bg-white border-t border-luna-lilac-soft px-6 py-4 flex flex-col gap-1 shadow-lg max-h-[calc(100dvh-5rem)] overflow-y-auto">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-luna-dark-soft font-medium py-1 hover:text-[#315888] transition-colors"
+              className="text-luna-dark-soft font-medium py-2.5 hover:text-[#315888] transition-colors"
               onClick={() => setOpen(false)}
             >
               {link.label}
@@ -106,7 +107,7 @@ export default function Navbar({ geral, showBlog }: Props) {
             href={whatsappLink(geral)}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-[#315888] text-white px-5 py-3 rounded-full text-sm font-medium text-center"
+            className="bg-[#315888] text-white mt-2 px-5 py-3 rounded-full text-sm font-medium text-center"
             onClick={() => setOpen(false)}
           >
             Agendar Avaliação

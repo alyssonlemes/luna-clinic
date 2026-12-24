@@ -63,7 +63,7 @@ function Fields({ fields, data, siteUrl, onChange }: {
   fields: Field[]; data: FormData; siteUrl: string; onChange: Update<FormData>;
 }) {
   return (
-    <div className="grid gap-x-5 gap-y-6 sm:grid-cols-2">
+    <div className="grid grid-cols-1 gap-x-5 gap-y-6 sm:grid-cols-2">
       {fields.map((field) => (
         <Fragment key={field.name}>
           {field.heading && (

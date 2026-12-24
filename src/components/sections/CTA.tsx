@@ -8,7 +8,7 @@ export default function CTA({ content, geral }: Props) {
   return (
     <section className="py-24 bg-[#FAFCFF] overflow-hidden">
       <div className="max-w-5xl mx-auto px-6">
-        <div className="relative bg-gradient-to-br from-[#315888] via-[#3E6A9C] to-[#0A2B53] rounded-[2.5rem] overflow-hidden p-10 md:p-16 text-center">
+        <div className="relative bg-gradient-to-br from-[#315888] via-[#3E6A9C] to-[#0A2B53] rounded-[2.5rem] overflow-hidden px-5 py-10 sm:p-10 md:p-16 text-center">
           {/* Background decorations */}
           <div className="absolute -top-16 -left-16 w-56 h-56 rounded-full bg-white/10" />
           <div className="absolute -bottom-12 -right-12 w-44 h-44 rounded-full bg-white/10" />

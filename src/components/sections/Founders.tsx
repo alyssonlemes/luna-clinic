@@ -42,7 +42,7 @@ export default function Founders({ content }: { content: SiteContent["founders"]
                 <div className="absolute top-4 right-4 w-20 h-20 rounded-full bg-white/15" />
                 <div className="absolute bottom-4 left-4 w-14 h-14 rounded-full bg-white/10" />
                 <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10">
-                  <div className={`${photoStyles[i % photoStyles.length].badge} text-white text-xs px-3 py-1 rounded-full font-medium shadow-sm`}>
+                  <div className={`${photoStyles[i % photoStyles.length].badge} text-white text-xs px-3 py-1 rounded-full font-medium shadow-sm whitespace-nowrap`}>
                     {f.cref}
                   </div>
                 </div>

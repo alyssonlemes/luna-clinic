@@ -38,7 +38,7 @@ export default function Differentials({ content, geral }: Props) {
           </div>
 
           {/* Right — cards 2x2 */}
-          <div className="grid grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {content.items.map((d, i) => (
               <div
                 key={i}

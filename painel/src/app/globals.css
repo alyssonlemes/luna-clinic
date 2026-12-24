@@ -13,6 +13,8 @@
 }
 
 @layer base {
+  /* Espaço da barra fixa de salvar, para ela não cobrir o campo em foco. */
+  html { scroll-padding-bottom: 7rem; }
   body { background: var(--color-page); color: var(--color-navy); -webkit-font-smoothing: antialiased; }
   button, summary { cursor: pointer; }
   button:disabled { cursor: not-allowed; }

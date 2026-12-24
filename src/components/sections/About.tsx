@@ -8,7 +8,7 @@ export default function About({ content }: { content: SiteContent["about"] }) {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           {/* Left — visual */}
           <div className="reveal-left">
-            <div className="relative">
+            <div className="relative max-w-[420px] lg:max-w-none">
               <div className="w-full max-w-[420px] h-[420px] rounded-[2rem] relative overflow-hidden shadow-lg">
                 <div
                   className="absolute inset-0 bg-cover bg-center"
@@ -50,11 +50,11 @@ export default function About({ content }: { content: SiteContent["about"] }) {
 
 
             {/* Values */}
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 min-[380px]:grid-cols-3 gap-2 sm:gap-4">
               {content.values.map((v, i) => (
                 <div
                   key={i}
-                  className="bg-[#F5F8FC] rounded-2xl p-4 text-center hover:shadow-md transition-shadow duration-200"
+                  className="bg-[#F5F8FC] rounded-2xl px-2 py-4 sm:p-4 text-center hover:shadow-md transition-shadow duration-200"
                 >
                   <div className="text-2xl mb-2">{v.icon}</div>
                   <p className="font-semibold text-luna-charcoal text-sm">

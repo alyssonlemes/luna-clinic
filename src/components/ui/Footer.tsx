@@ -22,8 +22,8 @@ export default function Footer({ geral, showBlog }: Props) {
 
   return (
     <footer className="bg-[#0A2B53] text-white">
-      <div className="max-w-6xl mx-auto px-6 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+      <div className="max-w-6xl mx-auto px-6 pt-14 pb-36 md:pb-14">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 lg:gap-10">
           {/* Brand */}
           <div>
             <div className="mb-4">
@@ -41,7 +41,7 @@ export default function Footer({ geral, showBlog }: Props) {
                 href={geral.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#315888] transition-colors duration-200"
+                className="w-11 h-11 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#315888] transition-colors duration-200"
                 aria-label="Instagram"
               >
                 <Instagram size={16} />
@@ -73,7 +73,7 @@ export default function Footer({ geral, showBlog }: Props) {
             <h4 className="font-display font-semibold text-white mb-4">
               Contato
             </h4>
-            <ul className="space-y-3 text-luna-gray-light text-sm">
+            <ul className="space-y-3 text-luna-gray-light text-sm break-words">
               <li>
                 📍
                 <a
@@ -102,7 +102,7 @@ export default function Footer({ geral, showBlog }: Props) {
           </div>
         </div>
 
-        <div className="border-t border-white/10 mt-10 pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-luna-gray-light text-xs">
+        <div className="border-t border-white/10 mt-10 pt-6 lg:pr-20 xl:pr-0 flex flex-col lg:flex-row items-center justify-between gap-3 text-center text-luna-gray-light text-xs">
           <p>© {year} LUNA - Centro de Desenvolvimento Infantil. Todos os direitos reservados.</p>
           <p className="flex items-center gap-1">
             Feito com <Heart size={12} className="text-[#8BA5C4] fill-[#8BA5C4]" /> para as crianças e suas famílias

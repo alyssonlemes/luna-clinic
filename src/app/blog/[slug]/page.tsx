@@ -81,7 +81,7 @@ export default async function PostPage({ params }: Props) {
       <article className="max-w-3xl mx-auto px-6">
         <Link
           href="/blog"
-          className="inline-flex items-center gap-2 text-[#315888] text-sm font-medium mb-8 hover:text-[#0A2B53] transition-colors"
+          className="inline-flex min-h-11 items-center gap-2 text-[#315888] text-sm font-medium mb-5 hover:text-[#0A2B53] transition-colors"
         >
           <ArrowLeft size={16} />
           Todos os artigos
