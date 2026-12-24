@@ -15,10 +15,10 @@ Painel (VPS) ── avisa que algo mudou ──▶ Site (Vercel)
 
 ## Publicar na VPS (Dokploy)
 
-O painel precisa de um endereço próprio com https (ex.: `painel.exemplo.com.br`), porque o site
+O painel precisa de um endereço próprio com https (ex.: `painel.lunafisioped.com.br`), porque o site
 carrega as imagens dele.
 
-1. No DNS do domínio, crie um registro **A** do endereço do painel para o IP da VPS.
+1. No DNS do domínio (Registro.br), crie um registro **A** do endereço do painel para o IP da VPS.
 2. No Dokploy, crie um serviço do tipo **Compose** ligado a este repositório, branch `main`, com o
    caminho do compose `./painel/docker-compose.yml`.
 3. Em **Environment**, preencha:
@@ -26,13 +26,13 @@ carrega as imagens dele.
    ```bash
    POSTGRES_PASSWORD=     # openssl rand -hex 24
    REVALIDATE_SECRET=     # openssl rand -hex 32
-   PAINEL_URL=https://painel.exemplo.com.br
-   SITE_URL=https://luna-clinic.vercel.app
+   PAINEL_URL=https://painel.lunafisioped.com.br
+   SITE_URL=https://www.lunafisioped.com.br
    ```
 
 4. Em **Domains**, aponte o endereço para o serviço `painel`, porta `3010`, com HTTPS e
    certificado Let's Encrypt.
-5. Faça o deploy. As tabelas são criadas sozinhas. `https://painel.exemplo.com.br/api/health` deve
+5. Faça o deploy. As tabelas são criadas sozinhas. `https://painel.lunafisioped.com.br/api/health` deve
    responder `{"ok":true}`.
 6. Crie um acesso para cada proprietária, no terminal do container `painel`:
 
@@ -49,9 +49,6 @@ carrega as imagens dele.
    |---|---|
    | `PAINEL_URL` | o mesmo do Dokploy |
    | `REVALIDATE_SECRET` | o mesmo do Dokploy |
-
-   Quando o site tiver domínio próprio, defina também `NEXT_PUBLIC_SITE_URL` na Vercel e troque
-   `SITE_URL` no Dokploy.
 
 Não troque `POSTGRES_PASSWORD` depois do primeiro deploy: o Postgres só lê essa senha ao criar o
 banco.
