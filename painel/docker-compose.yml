@@ -9,9 +9,9 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    ports:
-      # Só a própria VPS acessa esta porta; o nginx publica o painel com https.
-      - "127.0.0.1:3010:3010"
+    # Sem porta aberta na VPS: o proxy do Dokploy chega ao painel pela rede interna.
+    expose:
+      - "3010"
     environment:
       DATABASE_URL: postgresql://luna:${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}@db:5432/luna
       PAINEL_URL: ${PAINEL_URL:?defina PAINEL_URL no .env}

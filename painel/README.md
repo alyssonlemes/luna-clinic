@@ -13,13 +13,15 @@ Painel (VPS) ── avisa que algo mudou ──▶ Site (Vercel)
 - **Aviso falhou:** o site se atualiza sozinho em até 5 minutos.
 - **Blog:** a aba aparece no site quando o primeiro artigo é publicado.
 
-## Publicar na VPS
+## Publicar na VPS (Dokploy)
 
-Você precisa de Docker, nginx e um endereço apontado para a VPS (ex.: `painel.exemplo.com.br`).
-O painel precisa de https, porque o site carrega as imagens dele.
+O painel precisa de um endereço próprio com https (ex.: `painel.exemplo.com.br`), porque o site
+carrega as imagens dele.
 
-1. Clone o repositório na VPS e entre na pasta `painel`.
-2. Crie o arquivo `.env`:
+1. No DNS do domínio, crie um registro **A** do endereço do painel para o IP da VPS.
+2. No Dokploy, crie um serviço do tipo **Compose** ligado a este repositório, branch `main`, com o
+   caminho do compose `./painel/docker-compose.yml`.
+3. Em **Environment**, preencha:
 
    ```bash
    POSTGRES_PASSWORD=     # openssl rand -hex 24
@@ -28,46 +30,40 @@ O painel precisa de https, porque o site carrega as imagens dele.
    SITE_URL=https://luna-clinic.vercel.app
    ```
 
-3. Suba o painel e o banco. As tabelas são criadas sozinhas:
+4. Em **Domains**, aponte o endereço para o serviço `painel`, porta `3010`, com HTTPS e
+   certificado Let's Encrypt.
+5. Faça o deploy. As tabelas são criadas sozinhas. `https://painel.exemplo.com.br/api/health` deve
+   responder `{"ok":true}`.
+6. Crie um acesso para cada proprietária, no terminal do container `painel`:
 
    ```bash
-   docker compose up -d --build
+   node scripts/usuario.mjs email@exemplo.com "Nome que assina os artigos"
    ```
 
-4. Copie `nginx.exemplo.conf` para `/etc/nginx/sites-available/luna-painel`, troque o endereço,
-   ative o site e gere o certificado com o `certbot`.
-5. Crie um acesso para cada proprietária. A senha aparece uma única vez, e cada uma pode
-   trocá-la em **Minha conta**:
-
-   ```bash
-   docker compose exec painel node scripts/usuario.mjs email@exemplo.com "Nome que assina os artigos"
-   ```
-
-   O mesmo comando redefine a senha de quem a esqueceu.
-6. Na Vercel, em **Settings → Environment Variables**, crie as duas variáveis abaixo e faça um
+   A senha aparece uma única vez, e cada uma pode trocá-la em **Minha conta**. O mesmo comando
+   redefine a senha de quem a esqueceu.
+7. Na Vercel, em **Settings → Environment Variables**, crie as duas variáveis abaixo e faça um
    novo deploy:
 
    | Variável | Valor |
    |---|---|
-   | `PAINEL_URL` | o mesmo do `.env` |
-   | `REVALIDATE_SECRET` | o mesmo do `.env` |
+   | `PAINEL_URL` | o mesmo do Dokploy |
+   | `REVALIDATE_SECRET` | o mesmo do Dokploy |
 
    Quando o site tiver domínio próprio, defina também `NEXT_PUBLIC_SITE_URL` na Vercel e troque
-   `SITE_URL` no `.env` do painel.
+   `SITE_URL` no Dokploy.
+
+Não troque `POSTGRES_PASSWORD` depois do primeiro deploy: o Postgres só lê essa senha ao criar o
+banco.
 
 ## Backup
 
-Os dados ficam em dois volumes: `banco` (textos e artigos) e `imagens`.
+Os dados ficam em dois volumes: `banco` (textos e artigos) e `imagens`. Na VPS, veja os nomes dos
+containers com `docker ps` e rode:
 
 ```bash
-docker compose exec -T db pg_dump -U luna luna | gzip > luna-banco.sql.gz
-docker compose cp painel:/dados/imagens ./luna-imagens
-```
-
-## Atualizar
-
-```bash
-git pull && docker compose up -d --build
+docker exec CONTAINER_DO_DB pg_dump -U luna luna | gzip > luna-banco.sql.gz
+docker cp CONTAINER_DO_PAINEL:/dados/imagens ./luna-imagens
 ```
 
 ## Rodar no computador
