@@ -3,17 +3,28 @@
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
+import type { SiteContent } from "@/content/site-content";
+import { whatsappLink } from "@/lib/site";
 
-const navLinks = [
-  { label: "Sobre", href: "#sobre" },
-  { label: "Especialidades", href: "#especialidades" },
-  { label: "Fundadoras", href: "#fundadoras" },
-  { label: "Como Funciona", href: "#como-funciona" },
-  { label: "Depoimentos", href: "#depoimentos" },
-  { label: "Contato", href: "#contato" },
+type Props = {
+  geral: SiteContent["geral"];
+  /** O link do blog só aparece quando há artigo publicado. */
+  showBlog: boolean;
+};
+
+const sectionLinks = [
+  { label: "Sobre", href: "/#sobre" },
+  { label: "Especialidades", href: "/#especialidades" },
+  { label: "Fundadoras", href: "/#fundadoras" },
+  { label: "Como Funciona", href: "/#como-funciona" },
+  { label: "Depoimentos", href: "/#depoimentos" },
+  { label: "Contato", href: "/#contato" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ geral, showBlog }: Props) {
+  const navLinks = showBlog
+    ? [...sectionLinks.slice(0, -1), { label: "Blog", href: "/blog" }, ...sectionLinks.slice(-1)]
+    : sectionLinks;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -33,11 +44,11 @@ export default function Navbar() {
     >
       <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
         {/* Logo */}
-        <a href="#" className="flex items-center gap-2 group">
+        <a href="/" className="flex items-center gap-2 group">
           
           <div className="flex items-center">
             <Image
-              src="/images/nav-logo.png"
+              src={geral.navLogo}
               alt="Luna - Desenvolvimento Infantil"
               width={60}
               height={22}
@@ -47,7 +58,7 @@ export default function Navbar() {
         </a>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-6">
+        <nav className="hidden lg:flex items-center gap-6">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -59,7 +70,7 @@ export default function Navbar() {
             </a>
           ))}
           <a
-            href="https://wa.me/5516994403306"
+            href={whatsappLink(geral)}
             target="_blank"
             rel="noopener noreferrer"
             className="bg-[#315888] text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-[#0A2B53] transition-all duration-200 hover:shadow-md hover:-translate-y-0.5"
@@ -70,7 +81,7 @@ export default function Navbar() {
 
         {/* Mobile menu toggle */}
         <button
-          className="md:hidden p-2 text-luna-charcoal"
+          className="lg:hidden p-2 text-luna-charcoal"
           onClick={() => setOpen(!open)}
           aria-label="Menu"
         >
@@ -80,7 +91,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="md:hidden bg-white border-t border-luna-lilac-soft px-6 py-4 flex flex-col gap-4 shadow-lg">
+        <div className="lg:hidden bg-white border-t border-luna-lilac-soft px-6 py-4 flex flex-col gap-4 shadow-lg">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -92,7 +103,7 @@ export default function Navbar() {
             </a>
           ))}
           <a
-            href="https://wa.me/5516994403306"
+            href={whatsappLink(geral)}
             target="_blank"
             rel="noopener noreferrer"
             className="bg-[#315888] text-white px-5 py-3 rounded-full text-sm font-medium text-center"

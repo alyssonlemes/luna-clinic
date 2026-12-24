@@ -1,12 +1,12 @@
-"use client";
-
 import { Instagram } from "lucide-react";
+import type { SiteContent } from "@/content/site-content";
+import { whatsappLink } from "@/lib/site";
 
-export default function WhatsAppButton() {
+export default function WhatsAppButton({ geral }: { geral: SiteContent["geral"] }) {
   return (
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-center gap-3">
       <a
-        href="https://wa.me/5516994403306?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação%20na%20LUNA."
+        href={whatsappLink(geral, "Olá! Gostaria de agendar uma avaliação na LUNA.")}
         target="_blank"
         rel="noopener noreferrer"
         className="w-14 h-14 bg-[#315888] rounded-full flex items-center justify-center shadow-xl whatsapp-pulse hover:bg-[#0A2B53] hover:scale-110 transition-transform duration-200"
@@ -23,7 +23,7 @@ export default function WhatsAppButton() {
       </a>
 
       <a
-        href="https://www.instagram.com/luna.fisioped?igsh=b2lveHFqMjA4dmRk"
+        href={geral.instagramUrl}
         target="_blank"
         rel="noopener noreferrer"
         className="w-14 h-14 rounded-full flex items-center justify-center shadow-xl bg-[#315888] whatsapp-pulse hover:bg-[#0A2B53] hover:scale-110 transition-transform duration-200"

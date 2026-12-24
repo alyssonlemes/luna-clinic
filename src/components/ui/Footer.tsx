@@ -1,16 +1,23 @@
 import Image from "next/image";
 import { Instagram, Heart } from "lucide-react";
+import type { SiteContent } from "@/content/site-content";
+import { mapsLink, openingHours, phoneDigits } from "@/lib/site";
 
-const quickLinks = [
-  { label: "Sobre a Clinica", href: "#sobre" },
-  { label: "Especialidades", href: "#especialidades" },
-  { label: "Fundadoras", href: "#fundadoras" },
-  { label: "Como Funciona", href: "#como-funciona" },
-  { label: "Perguntas Frequentes", href: "#perguntas-frequentes" },
-  { label: "Contato", href: "#contato" },
+type Props = { geral: SiteContent["geral"]; showBlog: boolean };
+
+const sectionLinks = [
+  { label: "Sobre a Clinica", href: "/#sobre" },
+  { label: "Especialidades", href: "/#especialidades" },
+  { label: "Fundadoras", href: "/#fundadoras" },
+  { label: "Como Funciona", href: "/#como-funciona" },
+  { label: "Perguntas Frequentes", href: "/#perguntas-frequentes" },
+  { label: "Contato", href: "/#contato" },
 ];
 
-export default function Footer() {
+export default function Footer({ geral, showBlog }: Props) {
+  const quickLinks = showBlog
+    ? [...sectionLinks, { label: "Blog", href: "/blog" }]
+    : sectionLinks;
   const year = new Date().getFullYear();
 
   return (
@@ -21,7 +28,7 @@ export default function Footer() {
           <div>
             <div className="mb-4">
               <Image
-                src="/images/footer-logo.png"
+                src={geral.footerLogo}
                 alt="Luna Centro de Desenvolvimento Infantil"
                 width={220}
                 height={100}
@@ -31,7 +38,7 @@ export default function Footer() {
             
             <div className="flex gap-3 mt-5">
               <a
-                href="https://www.instagram.com/luna.fisioped?igsh=b2lveHFqMjA4dmRk"
+                href={geral.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#315888] transition-colors duration-200"
@@ -70,27 +77,27 @@ export default function Footer() {
               <li>
                 📍
                 <a
-                  href="https://www.google.com/maps/search/?api=1&query=R.%20Ant%C3%B4nio%20T%C3%B4rres%20Penedo%2C%20460%20-%20S%C3%A3o%20Joaquim%2C%20Franca%20-%20SP%2C%2014406-352"
+                  href={mapsLink(geral)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="ml-1 hover:text-white transition-colors"
                 >
-                  R. Antonio Torres Penedo, 460 - Sao Joaquim, Franca - SP
+                  {geral.street}, {geral.city} - {geral.state}
                 </a>
               </li>
               <li>
                 📞
-                <a href="tel:+5516994403306" className="ml-1 hover:text-white transition-colors">
-                  +55 16 99440-3306
+                <a href={`tel:+${phoneDigits(geral.whatsapp)}`} className="ml-1 hover:text-white transition-colors">
+                  {geral.whatsapp}
                 </a>
               </li>
               <li>
                 ✉️
-                <a href="mailto:desenvolvimento.luna@gmail.com" className="ml-1 hover:text-white transition-colors">
-                  desenvolvimento.luna@gmail.com
+                <a href={`mailto:${geral.email}`} className="ml-1 hover:text-white transition-colors">
+                  {geral.email}
                 </a>
               </li>
-              <li>🕐 Seg–Sex: 8h às 18h | Sáb: 8h às 12h</li>
+              <li>🕐 {openingHours(geral).join(" | ")}</li>
             </ul>
           </div>
         </div>

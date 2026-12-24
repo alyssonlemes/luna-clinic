@@ -1,6 +1,11 @@
 import { ArrowRight, Star } from "lucide-react";
+import RichText from "@/components/ui/RichText";
+import type { SiteContent } from "@/content/site-content";
+import { whatsappLink } from "@/lib/site";
 
-export default function Hero() {
+type Props = { content: SiteContent["hero"]; geral: SiteContent["geral"] };
+
+export default function Hero({ content, geral }: Props) {
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden bg-[#F5F8FC]">
       {/* Background decorative shapes */}
@@ -21,39 +26,36 @@ export default function Hero() {
           <div className="inline-flex items-center gap-2 bg-[#E8EEF5] border border-[#315888]/30 rounded-full px-4 py-1.5 mb-6 animate-fade-in">
             <Star size={13} className="text-[#315888] fill-[#315888]" />
             <span className="text-[#315888] text-xs font-medium tracking-wide">
-              Fisioterapia Pediátrica
+              {content.badge}
             </span>
           </div>
 
           <h1 className="font-display text-4xl md:text-5xl lg:text-[3.4rem] leading-[1.15] text-luna-charcoal mb-6 animate-fade-up">
-            Fisioterapia<span className="relative inline-block"><span className="bg-gradient-to-r from-[#0A2B53] via-[#315888] to-[#8BA5C4] bg-clip-text text-transparent">especializada</span></span>  {" "}
-            para o desenvolvimento infantil{" "}
-             <span className="relative inline-block">
-              <span className="bg-gradient-to-r from-[#0A2B53] via-[#315888] to-[#8BA5C4] bg-clip-text text-transparent">em Franca-SP</span>
-            </span>{" "}
+            <RichText
+              text={content.title}
+              highlight="not-italic bg-gradient-to-r from-[#0A2B53] via-[#315888] to-[#8BA5C4] bg-clip-text text-transparent"
+            />
           </h1>
 
           <p className="text-luna-gray text-lg leading-relaxed mb-8 max-w-xl animate-fade-up animate-delay-200">
-            Na LUNA, em Franca-SP, cada criança é única. Acompanhamos cada fase
-            da infância com fisioterapia pediátrica especializada, técnica,
-            carinho e respeito ao tempo de cada pequeno.
+            {content.subtitle}
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 animate-fade-up animate-delay-300">
             <a
-              href="https://wa.me/5516994403306?text=Olá!%20Quero%20agendar%20uma%20avaliação."
+              href={whatsappLink(geral, "Olá! Quero agendar uma avaliação.")}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 bg-[#315888] text-white px-8 py-4 rounded-full font-medium text-base hover:bg-[#0A2B53] hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
             >
-              Agendar avaliação
+              {content.primaryCta}
               <ArrowRight size={18} />
             </a>
             <a
               href="#sobre"
               className="inline-flex items-center justify-center gap-2 bg-white text-luna-charcoal border border-[#315888]/30 px-8 py-4 rounded-full font-medium text-base hover:border-[#315888] hover:shadow-sm transition-all duration-200"
             >
-              Conhecer a LUNA
+              {content.secondaryCta}
             </a>
           </div>
 
@@ -71,9 +73,9 @@ export default function Hero() {
             </div>
             <div>
               <p className="text-luna-charcoal font-semibold text-sm">
-                Diversas famílias atendidas
+                {content.proofTitle}
               </p>
-              <p className="text-luna-gray text-xs">com amor e cuidado</p>
+              <p className="text-luna-gray text-xs">{content.proofText}</p>
             </div>
           </div>
         </div>
@@ -85,7 +87,7 @@ export default function Hero() {
             <div className="w-[320px] md:w-[380px] h-[420px] md:h-[480px] bg-gradient-to-br from-[#E8EEF5] to-[#EDF2F8] rounded-[2.5rem] flex items-center justify-center shadow-xl overflow-hidden">
               <div
                 className="absolute inset-0 bg-center bg-cover"
-                style={{ backgroundImage: "url('/images/capa-luna.jpeg')" }}
+                style={{ backgroundImage: `url("${content.image}")` }}
                 aria-hidden="true"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0A2B53]/18 via-transparent to-transparent" />
@@ -97,25 +99,25 @@ export default function Hero() {
             {/* Floating info cards */}
             <div className="absolute -left-10 -top-8 bg-white rounded-2xl shadow-lg px-4 py-3 flex items-center gap-3 animate-float-slow z-20">
               <div className="w-9 h-9 bg-[#E3EBF4] rounded-xl flex items-center justify-center text-lg">
-                🌱
+                {content.card1Icon}
               </div>
               <div>
                 <p className="text-luna-charcoal font-semibold text-xs">
-                  Estimulação Precoce
+                  {content.card1Title}
                 </p>
-                <p className="text-luna-gray text-[10px]">Especialidade</p>
+                <p className="text-luna-gray text-[10px]">{content.card1Text}</p>
               </div>
             </div>
 
             <div className="absolute -right-8 -bottom-8 bg-white rounded-2xl shadow-lg px-4 py-3 flex items-center gap-3 animate-float z-20">
               <div className="w-9 h-9 bg-[#E8EEF5] rounded-xl flex items-center justify-center text-lg">
-                💜
+                {content.card2Icon}
               </div>
               <div>
                 <p className="text-luna-charcoal font-semibold text-xs">
-                  Atendimento humanizado
+                  {content.card2Title}
                 </p>
-                <p className="text-luna-gray text-[10px]">Nossa essência</p>
+                <p className="text-luna-gray text-[10px]">{content.card2Text}</p>
               </div>
             </div>
           </div>

@@ -1,50 +1,28 @@
-const testimonials = [
-  {
-    name: "João Vieira",
-    stars: 5,
-    emoji: "👨",
-    color: "bg-[#E8EEF5]",
-    text: "A Luna oferece um ambiente cuidadosamente planejado, que transmite conforto e segurança. A equipe é extremamente qualificada, atenciosa e dedicada, proporcionando um atendimento humanizado e de elevada qualidade"
-  },
-  {
-    name: "Maria Eduarda Dionízio",
-    stars: 5,
-    emoji: "👨‍👩‍👦",
-    color: "bg-[#E3EBF4]",
-    text: "Um espaço acolhedor e cuidadosamente planejado para melhor atender nossos filhos, tudo pensado no conforto e praticidade para os pequenos. Eu indico de olhos fechados, o centro de desenvolvimento infantil Luna é um lugar incrível, com profissionais extremamente qualificadas e atenciosas, que estão sempre em constante evolução para oferecer um atendimento único para cada criança!",
-  },
-  {
-    name: "Lucas José",
-    stars: 5,
-    emoji: "👨",
-    color: "bg-[#E8EEF5]",
-    text: "Excelente ambiente, moderno e muito acolhedor. O consultório é lindo e passa total confiança, mas o grande diferencial são as profissionais, que são incríveis e muito bem capacitadas. Um lugar de confiança para quem precisa do melhor cuidado na fisioterapia infantil. Recomendo!",
-  },
-];
+import RichText from "@/components/ui/RichText";
+import type { SiteContent } from "@/content/site-content";
 
-export default function Testimonials() {
+const cardColors = ["bg-[#E8EEF5]", "bg-[#E3EBF4]"];
+
+export default function Testimonials({ content }: { content: SiteContent["testimonials"] }) {
   return (
     <section id="depoimentos" className="py-24 bg-[#F5F8FC]">
       <div className="max-w-6xl mx-auto px-6">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-14 reveal">
-          <span className="text-[#315888] text-sm font-semibold tracking-widest uppercase mb-3 block">
-            Depoimentos
-          </span>
+          <span className="text-[#315888] text-sm font-semibold tracking-widest uppercase mb-3 block">{content.eyebrow}</span>
           <h2 className="font-display text-3xl md:text-4xl text-luna-charcoal mb-4">
-            O que as famílias{" "}
-            <em className="italic text-[#315888]">falam da LUNA</em>
-          </h2>
+              <RichText text={content.title} />
+            </h2>
           <p className="text-luna-gray leading-relaxed">
-            Cada história é única. Cada conquista, nossa maior recompensa.
+            {content.subtitle}
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-7 items-stretch">
-          {testimonials.map((t, i) => (
+          {content.items.map((t, i) => (
             <div
-              key={t.name}
-              className={`reveal rounded-3xl ${t.color} p-7 h-full flex flex-col hover:shadow-lg hover:-translate-y-1 transition-all duration-300`}
+              key={i}
+              className={`reveal rounded-3xl ${cardColors[i % cardColors.length]} p-7 h-full flex flex-col hover:shadow-lg hover:-translate-y-1 transition-all duration-300`}
               style={{ transitionDelay: `${i * 100}ms` }}
             >
               {/* Stars */}
